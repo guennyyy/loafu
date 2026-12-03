@@ -1,0 +1,2767 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For AJ ♡</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: #dce7fa;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+/* ==============================
+   STARRY BACKGROUND
+================================ */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* ==============================
+   BOUQUET STAGE
+================================ */
+
+#stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 87%;
+}
+
+#stage canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#ascii {
+    pointer-events: none;
+}
+
+/* ==============================
+   ATTACHED GREETING CARD
+================================ */
+
+#giftCard {
+    position: absolute;
+    z-index: 5;
+    width: 88px;
+    height: 61px;
+    padding: 5px;
+    background: linear-gradient(
+        135deg,
+        #fffdf5,
+        #e9edf6
+    );
+    border: 1px solid #b3c5e2;
+    border-radius: 3px;
+    color: #526c96;
+    cursor: pointer;
+    transform-origin: center center;
+    box-shadow: 2px 4px 12px #0008;
+    visibility: hidden;
+    transition: box-shadow 0.3s;
+}
+
+#giftCard:hover {
+    box-shadow: 0 0 22px #b5ceff77;
+}
+
+#giftCard::before {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 22px;
+    background: #a3b7d6;
+    left: 10px;
+    top: -20px;
+    transform: rotate(-15deg);
+}
+
+.cardBorder {
+    width: 100%;
+    height: 100%;
+    border: 1px solid #a8bddd;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.cardTitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+.cardHeart {
+    font-size: 13px;
+    line-height: 1;
+    margin-top: 3px;
+}
+
+/* ==============================
+   FLOATING MESSAGE
+================================ */
+
+#message {
+    position: absolute;
+    z-index: 3;
+    bottom: 9%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(90%, 800px);
+    text-align: center;
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-style: italic;
+    letter-spacing: 1px;
+    color: #c5d5ee;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#message.active {
+    animation: floatingText var(--duration)
+        ease-in-out both;
+}
+
+@keyframes floatingText {
+
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 12px);
+        filter: blur(3px);
+    }
+
+    20%, 80% {
+        opacity: 1;
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -12px);
+        filter: blur(3px);
+    }
+
+}
+
+/* ==============================
+   CONTROL BUTTONS
+================================ */
+
+.controls {
+    position: fixed;
+    z-index: 8;
+    bottom: 16px;
+    right: 16px;
+    display: flex;
+    gap: 8px;
+}
+
+.controlButton {
+    font-family: inherit;
+    font-size: 14px;
+    color: #aebfdb;
+    background: #0a1019cc;
+    border: 1px solid #34435b;
+    border-radius: 25px;
+    padding: 8px 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.controlButton:hover {
+    color: #fff;
+    background: #18263b;
+    box-shadow: 0 0 15px #a4c3ff22;
+}
+
+/* ==============================
+   LETTER OVERLAY
+================================ */
+
+#letterOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000a;
+    backdrop-filter: blur(9px);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.6s ease,
+        visibility 0.6s ease;
+    padding: 20px;
+}
+
+#letterOverlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ==============================
+   OPENED LETTER
+================================ */
+
+#letterPaper {
+    position: relative;
+    width: min(100%, 720px);
+    max-height: 88dvh;
+    overflow-y: auto;
+    background: linear-gradient(
+        145deg,
+        #fffdf7,
+        #f4f5fa,
+        #eaf0fa
+    );
+    color: #455773;
+    border-radius: 5px;
+    border: 1px solid #bacbe5;
+    padding: 45px 48px;
+    box-shadow:
+        0 15px 80px #0008,
+        0 0 50px #9ebcff15;
+    transform:
+        translateY(35px)
+        rotateX(-15deg)
+        scale(0.85);
+    opacity: 0;
+    transition:
+        transform 0.8s cubic-bezier(
+            0.2, 0.8, 0.2, 1
+        ),
+        opacity 0.7s;
+}
+
+#letterOverlay.open #letterPaper {
+    transform:
+        translateY(0)
+        rotateX(0)
+        scale(1);
+    opacity: 1;
+}
+
+#letterPaper::-webkit-scrollbar {
+    width: 5px;
+}
+
+#letterPaper::-webkit-scrollbar-thumb {
+    background: #a8bddd;
+    border-radius: 10px;
+}
+
+.letterDecoration {
+    text-align: center;
+    font-size: 22px;
+    color: #91a9cf;
+    letter-spacing: 7px;
+    margin-bottom: 25px;
+}
+
+.letterHeading {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 500;
+    font-size: 40px;
+    color: #607da8;
+    margin-bottom: 25px;
+}
+
+#letterBody {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.75;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    color: #607da8;
+    text-align: right;
+    margin-top: 30px;
+}
+
+.letterFooter {
+    text-align: center;
+    color: #91a9cf;
+    font-size: 22px;
+    margin-top: 28px;
+}
+
+#closeLetter {
+    position: sticky;
+    display: block;
+    margin: 25px auto 0;
+    bottom: 0;
+    font-family: inherit;
+    font-size: 17px;
+    color: #607da8;
+    background: #f6f8fc;
+    border: 1px solid #a8bddd;
+    border-radius: 25px;
+    padding: 8px 22px;
+    cursor: pointer;
+}
+
+#closeLetter:hover {
+    background: #dfe8f7;
+}
+
+/* ==============================
+   LOADING MESSAGE
+================================ */
+
+#loading {
+    position: fixed;
+    top: 45%;
+    width: 100%;
+    text-align: center;
+    color: #a8bddf;
+    font-size: 18px;
+}
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+================================ */
+
+@media (max-width: 600px) {
+
+    #stage {
+        height: 82%;
+    }
+
+    #message {
+        bottom: 14%;
+    }
+
+    .controls {
+        right: 50%;
+        transform: translateX(50%);
+        white-space: nowrap;
+    }
+
+    #letterPaper {
+        padding: 30px 25px;
+        max-height: 86dvh;
+    }
+
+    .letterHeading {
+        font-size: 34px;
+    }
+
+    #letterBody {
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+    #giftCard {
+        width: 73px;
+        height: 51px;
+    }
+
+    .cardTitle {
+        font-size: 15px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #message.active {
+        animation: none;
+        opacity: 1;
+    }
+
+    #letterPaper,
+    #letterOverlay {
+        transition: none;
+    }
+
+}
+
+</style>
+
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+}
+</script>
+
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="backgroundMusic" loop preload="auto">
+    <source src="./Paraluman.mp3" type="audio/mpeg">
+</audio>
+
+<!-- STAR PARTICLES -->
+
+<canvas id="stars"></canvas>
+
+<!-- BOUQUET -->
+
+<div id="stage">
+    <canvas id="ascii"></canvas>
+</div>
+
+<div id="loading">
+    Preparing your flowers...
+</div>
+
+<!-- GREETING CARD ATTACHED TO BOUQUET -->
+
+<button id="giftCard" aria-label="Open your letter">
+
+    <div class="cardBorder">
+
+        <span class="cardTitle">
+            Open me
+        </span>
+
+        <span class="cardHeart">
+            ♡
+        </span>
+
+    </div>
+
+</button>
+
+<!-- FLOATING MESSAGES -->
+
+<div id="message"></div>
+
+<!-- CONTROLS -->
+
+<div class="controls">
+
+    <button class="controlButton" id="musicToggle">
+        ♫ Play music
+    </button>
+
+    <button class="controlButton" id="mode">
+        Smooth 3D
+    </button>
+
+</div>
+
+<!-- PERSONAL LETTER -->
+
+<div id="letterOverlay"
+     role="dialog"
+     aria-modal="true"
+     aria-hidden="true"
+     aria-labelledby="letterHeading">
+
+    <article id="letterPaper">
+
+        <div class="letterDecoration">
+            ─── ♡ ───
+        </div>
+
+        <h1 class="letterHeading" id="letterHeading">
+            Dearest, AJ
+        </h1>
+
+        <div id="letterBody"></div>
+
+        <div class="signature">
+            - Gwenny
+        </div>
+
+        <div class="letterFooter">
+            ♡
+        </div>
+
+        <button id="closeLetter">
+            Close letter
+        </button>
+
+    </article>
+
+</div>
+
+<script type="module">
+
+import * as THREE from 'three';
+
+import { mergeGeometries } from
+'three/addons/utils/BufferGeometryUtils.js';
+
+
+// =================================================
+// 01. PERSONAL LETTER
+// =================================================
+
+const personalLetter = `Baby, I’m really sorry for the things I said earlier. I know I was frustrated, but that doesn't excuse the way I expressed myself. I'm sorry that my words gave you reasons to feel jealous, overthink, or question my intentions. Regardless of what I was feeling at that moment, I should have been more considerate of how my words might make you feel. My frustration with the situation should never have come at the expense of your feelings, and I wish I had handled things differently.
+
+Honestly, I don't even know what to think anymore. I've been living such a quiet life lately, to the point where I barely have any social media presence, and I genuinely don't understand where all these things are coming from or why people keep involving themselves in my life. I'm also sorry for bringing up the possibility of asking my ex about it. I only thought of doing so because she's the only person from my past who might have some context about what's happening. But looking back, I understand why hearing that could have made you uncomfortable, and I should have been more mindful of your feelings instead of letting my frustration get the better of me.
+
+I have never flirted with anyone or entertained anyone romantically after my last relationship. Ikaw ra jud akong gi-entertain, baby. And I want you to understand that I'm not saying these things simply to make you feel better or to convince you to stay if you're having doubts right now. I'm telling you because they're the truth. My intentions with you have always been genuine, and I would never intentionally do anything that would make you question whether I'm serious about you or whether I'm playing with your feelings.
+
+I'm genuinely happy with you, and that's also why this whole situation has been so frustrating for me. Just when I finally found something that makes me happy and gives me something to look forward to, these unnecessary issues started coming up. I've done my best to live quietly and stay away from anything that could disturb my peace, yet somehow, things from my past continue to resurface. I know I can't control what other people say or do, but I wish they would just leave me alone and let me enjoy something good for once. Nevertheless, I realize that none of this excuses how I expressed my frustration toward you. You deserve to be heard and understood, and I don't want you to feel like you have to keep your concerns to yourself just because I'm already frustrated with the situation.
+
+More than anything, I don't want any of these to become a reason for you to doubt what we have. Baby, I genuinely want you, and I'm happy that it's you. I wouldn't be willingly giving my time, effort, and feelings to this if my intentions weren't sincere. What we have means a lot to me. I know I can't expect you to believe everything just because I say it, and I understand. Rather than asking you to take my word for everything, I'd rather let my actions speak for themselves.
+
+I'm really sorry again, baby. I don't want my frustration to make you feel unheard or uncertain about your place in my life. I genuinely want this with you, and I hope we can continue getting to know each other, even when things aren't easy. As much as I want you to understand my side, I also want to understand yours. Your feelings matter to me, and I hope you feel comfortable expressing them without worrying about how I might react. I may not always know the right things to say, but I'm willing to listen and do better, for you.`;
+
+document.getElementById("letterBody").textContent =
+    personalLetter;
+
+
+// =================================================
+// 02. FLOATING MESSAGES
+// =================================================
+
+const messages = [
+
+    "Hi, Cutie! I loaf You. ♡"
+
+];
+
+
+// =================================================
+// 03. MAIN CONFIGURATION
+// =================================================
+
+const CONFIG = {
+
+    rotationSpeed: 0.16,
+
+    floatingAmount: 0.055,
+
+    floatingSpeed: 0.65,
+
+    // ASCII QUALITY
+
+    asciiSize: 3,
+
+    asciiFPS: 30,
+
+    asciiFontScale: 1.15,
+
+    asciiExposure: 0.88,
+
+    asciiSaturation: 0.85,
+
+    asciiOpacity: 0.95,
+
+    asciiThreshold: 12,
+
+    // BOUQUET SIZE
+
+    bouquetScale: 1.0,
+
+    // BACKGROUND STARS
+
+    starCount: 100,
+
+    starBrightness: 0.75,
+
+    // BACKGROUND MUSIC
+
+    musicVolume: 0.40,
+
+    // MESSAGE DURATION
+
+    minimumMessageTime: 5000
+
+};
+
+const characters = ".,:;iIl1tfLCG08@";
+
+
+// =================================================
+// 04. BASIC UTILITIES
+// =================================================
+
+const PI = Math.PI;
+const TAU = PI * 2;
+
+const V = (x, y, z) =>
+    new THREE.Vector3(x, y, z);
+
+let seed = 182;
+
+function random() {
+
+    seed = (
+        Math.imul(seed, 1664525) + 1013904223
+    ) >>> 0;
+
+    return seed / 4294967296;
+
+}
+
+const range = (a, b) =>
+    a + (b - a) * random();
+
+const reducedMotion = matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+
+// =================================================
+// 05. THREE.JS SCENE
+// =================================================
+
+const stage = document.getElementById("stage");
+
+const scene = new THREE.Scene();
+
+scene.background = new THREE.Color("#000000");
+
+const camera = new THREE.PerspectiveCamera(
+    32, 1, 0.1, 100
+);
+
+const renderer = new THREE.WebGLRenderer({
+
+    antialias: true,
+
+    preserveDrawingBuffer: true,
+
+    powerPreference: "high-performance"
+
+});
+
+renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 2)
+);
+
+renderer.outputColorSpace =
+    THREE.SRGBColorSpace;
+
+renderer.toneMapping =
+    THREE.ACESFilmicToneMapping;
+
+renderer.toneMappingExposure = 1.0;
+
+stage.prepend(renderer.domElement);
+
+
+// =================================================
+// 06. EVEN LIGHTING FROM EVERY SIDE
+// =================================================
+
+scene.add(
+
+    new THREE.HemisphereLight(
+        0xfff8ef,
+        0x35482d,
+        1.25
+    )
+
+);
+
+function addLight(color, intensity, x, y, z) {
+
+    const light = new THREE.DirectionalLight(
+        color,
+        intensity
+    );
+
+    light.position.set(x, y, z);
+
+    scene.add(light);
+
+}
+
+for (let i = 0; i < 4; i++) {
+
+    const angle = i * TAU / 4;
+
+    addLight(
+
+        0xfff8f2,
+
+        1.1,
+
+        Math.cos(angle) * 6,
+
+        5,
+
+        Math.sin(angle) * 6
+
+    );
+
+}
+
+addLight(0xe0eaff, 0.9, 0, 9, 0);
+
+
+// =================================================
+// 07. FLOWER MATERIALS
+// =================================================
+
+function material(color, roughness = 0.65) {
+
+    return new THREE.MeshPhysicalMaterial({
+
+        color,
+
+        roughness,
+
+        metalness: 0,
+
+        side: THREE.DoubleSide,
+
+        vertexColors: true,
+
+        sheen: 0.35,
+
+        sheenColor: new THREE.Color(color),
+
+        sheenRoughness: 0.75
+
+    });
+
+}
+
+const hydrangeaMaterials = [
+
+    "#82A3DF",
+
+    "#94B2EB",
+
+    "#A5C0F1",
+
+    "#B2CBF7",
+
+    "#C0D4FA"
+
+].map(color => material(color));
+
+const tulipMaterials = [
+
+    material("#FFF9E9"),
+
+    material("#FFFDF5"),
+
+    material("#F6F1DF")
+
+];
+
+const leafMaterials = [
+
+    material("#527D31"),
+
+    material("#729A40"),
+
+    material("#8AAC50"),
+
+    material("#456D2D")
+
+];
+
+const stemMaterial =
+    new THREE.MeshStandardMaterial({
+
+        color: "#658D35",
+
+        roughness: 0.8
+
+    });
+
+const centerMaterial =
+    new THREE.MeshStandardMaterial({
+
+        color: "#DFE6CA",
+
+        roughness: 0.7
+
+    });
+
+const pollenMaterial =
+    new THREE.MeshStandardMaterial({
+
+        color: "#D7BD57",
+
+        roughness: 0.8
+
+    });
+
+const ribbonMaterial =
+    new THREE.MeshPhysicalMaterial({
+
+        color: "#91AFE9",
+
+        roughness: 0.30,
+
+        metalness: 0.08,
+
+        side: THREE.DoubleSide,
+
+        vertexColors: true,
+
+        sheen: 1,
+
+        sheenColor: new THREE.Color("#DCE8FF"),
+
+        sheenRoughness: 0.35
+
+    });
+
+
+// =================================================
+// 08. MAIN BOUQUET GROUP
+// =================================================
+
+const bouquet = new THREE.Group();
+
+scene.add(bouquet);
+
+
+// =================================================
+// 09. PARAMETRIC GEOMETRY
+// =================================================
+
+function surface(fn, mat, nu = 24, nv = 24) {
+
+    const positions = [];
+
+    const colors = [];
+
+    const indices = [];
+
+    for (let i = 0; i <= nu; i++) {
+
+        const u = i / nu;
+
+        for (let j = 0; j <= nv; j++) {
+
+            const v = j / nv * 2 - 1;
+
+            const p = fn(u, v);
+
+            positions.push(p.x, p.y, p.z);
+
+            const shade =
+                0.70 +
+                0.30 * Math.sin(u * PI / 2);
+
+            colors.push(shade, shade, shade);
+
+        }
+
+    }
+
+    for (let i = 0; i < nu; i++) {
+
+        for (let j = 0; j < nv; j++) {
+
+            const a = i * (nv + 1) + j;
+
+            const b = a + nv + 1;
+
+            indices.push(
+
+                a, b, a + 1,
+
+                b, b + 1, a + 1
+
+            );
+
+        }
+
+    }
+
+    const geometry = new THREE.BufferGeometry();
+
+    geometry.setAttribute(
+
+        "position",
+
+        new THREE.Float32BufferAttribute(
+            positions, 3
+        )
+
+    );
+
+    geometry.setAttribute(
+
+        "color",
+
+        new THREE.Float32BufferAttribute(
+            colors, 3
+        )
+
+    );
+
+    geometry.setIndex(indices);
+
+    geometry.computeVertexNormals();
+
+    return new THREE.Mesh(geometry, mat);
+
+}
+
+
+// =================================================
+// 10. CURVED STEM GEOMETRY
+// =================================================
+
+function tube(
+    points,
+    radius,
+    mat,
+    parent = bouquet
+) {
+
+    const curve =
+        new THREE.CatmullRomCurve3(points);
+
+    const geometry = new THREE.TubeGeometry(
+
+        curve,
+
+        32,
+
+        radius,
+
+        10,
+
+        false
+
+    );
+
+    parent.add(
+
+        new THREE.Mesh(geometry, mat)
+
+    );
+
+    return curve;
+
+}
+
+
+// =================================================
+// 11. GREEN LEAVES
+// =================================================
+
+function leaf(
+    position,
+    direction,
+    length,
+    width
+) {
+
+    const mat = leafMaterials[
+
+        Math.floor(
+            random() * leafMaterials.length
+        )
+
+    ];
+
+    const mesh = surface((u, v) => {
+
+        const shape = Math.pow(
+
+            Math.sin(PI * u),
+
+            0.85
+
+        );
+
+        return V(
+
+            v * width * shape,
+
+            length * u,
+
+            0.18 * length * Math.sin(PI * u)
+
+            - 0.35 * width * v * v * shape
+
+        );
+
+    }, mat, 28, 18);
+
+    mesh.position.copy(position);
+
+    mesh.quaternion.setFromUnitVectors(
+
+        V(0, 1, 0),
+
+        direction.clone().normalize()
+
+    );
+
+    bouquet.add(mesh);
+
+    return mesh;
+
+}
+
+
+// =================================================
+// 12. HAND-TIED STEM ARRANGEMENT
+// =================================================
+
+let stemIndex = 0;
+
+function stem(position, thickness = 0.038) {
+
+    const angle = stemIndex++ * 2.399963;
+
+    const bottom = V(
+
+        Math.cos(angle) * range(0.18, 0.40),
+
+        range(-2.95, -2.80),
+
+        Math.sin(angle) * range(0.18, 0.40)
+
+    );
+
+    const tied = V(
+
+        Math.cos(angle) * 0.12,
+
+        -1.75,
+
+        Math.sin(angle) * 0.12
+
+    );
+
+    const middle = V(
+
+        position.x * 0.55,
+
+        -0.75,
+
+        position.z * 0.55
+
+    );
+
+    return tube(
+
+        [bottom, tied, middle, position],
+
+        thickness,
+
+        stemMaterial
+
+    );
+
+}
+
+
+// =================================================
+// 13. IVORY WHITE TULIP PETALS
+// =================================================
+
+function tulipPetal(inner, index) {
+
+    const height = inner ? 0.86 : 0.91;
+
+    const phase = range(0, TAU);
+
+    const mat = tulipMaterials[
+
+        index % tulipMaterials.length
+
+    ];
+
+    return surface((u, v) => {
+
+        const width =
+
+            (inner ? 0.28 : 0.34) *
+
+            Math.pow(
+
+                Math.sin(PI * u * 0.90),
+
+                0.65
+
+            );
+
+        const radius =
+
+            0.025 +
+
+            (inner ? 0.29 : 0.35) *
+
+            Math.sin(PI * u * 0.83);
+
+        const cup =
+
+            -0.14 * v * v *
+
+            Math.sin(PI * u * 0.9);
+
+        const crown =
+
+            0.15 * v * v * Math.pow(u, 5);
+
+        const wave =
+
+            0.012 * Math.pow(u, 4) *
+
+            Math.sin(v * PI * 2 + phase);
+
+        return V(
+
+            v * width,
+
+            height * u - crown + wave,
+
+            radius + cup
+
+        );
+
+    }, mat, 36, 28);
+
+}
+
+
+// =================================================
+// 14. COMPLETE TULIP FLOWER
+// =================================================
+
+function tulip(position, size, direction) {
+
+    const group = new THREE.Group();
+
+    group.position.copy(position);
+
+    group.scale.setScalar(size);
+
+    group.quaternion.setFromUnitVectors(
+
+        V(0, 1, 0),
+
+        direction.clone().normalize()
+
+    );
+
+    for (let i = 0; i < 3; i++) {
+
+        const petal = tulipPetal(false, i);
+
+        petal.rotation.y = i * TAU / 3;
+
+        group.add(petal);
+
+    }
+
+    for (let i = 0; i < 3; i++) {
+
+        const petal = tulipPetal(true, i);
+
+        petal.rotation.y =
+            i * TAU / 3 + PI / 3;
+
+        group.add(petal);
+
+    }
+
+    const center = new THREE.Mesh(
+
+        new THREE.SphereGeometry(
+            0.065, 16, 12
+        ),
+
+        pollenMaterial
+
+    );
+
+    center.scale.y = 1.6;
+
+    center.position.y = 0.42;
+
+    group.add(center);
+
+    for (let i = 0; i < 6; i++) {
+
+        const angle = i * TAU / 6;
+
+        const stamen = new THREE.Mesh(
+
+            new THREE.SphereGeometry(
+                0.025, 10, 8
+            ),
+
+            pollenMaterial
+
+        );
+
+        stamen.scale.y = 2.3;
+
+        stamen.position.set(
+
+            Math.cos(angle) * 0.10,
+
+            0.40,
+
+            Math.sin(angle) * 0.10
+
+        );
+
+        group.add(stamen);
+
+    }
+
+    bouquet.add(group);
+
+    stem(position, 0.036);
+
+    return group;
+
+}
+
+
+// =================================================
+// 15. HYDRANGEA PETAL GEOMETRY
+// =================================================
+
+const floretGeometry = surface((u, v) => {
+
+    const width =
+
+        0.105 *
+
+        Math.pow(
+
+            Math.sin(PI * u * 0.94),
+
+            0.60
+
+        );
+
+    const roundedEdge =
+
+        0.045 * v * v * Math.pow(u, 5);
+
+    const height =
+
+        0.045 * Math.sin(PI * u)
+
+        + 0.025 * v * v *
+
+        Math.sin(PI * u);
+
+    return V(
+
+        v * width,
+
+        0.19 * u - roundedEdge,
+
+        height
+
+    );
+
+}, hydrangeaMaterials[0], 14, 12).geometry;
+
+const floretCenterGeometry =
+    new THREE.SphereGeometry(
+        0.021, 12, 8
+    );
+
+
+// =================================================
+// 16. FOUR-PETALED HYDRANGEA FLORETS
+// =================================================
+
+function floret() {
+
+    const group = new THREE.Group();
+
+    const mat = hydrangeaMaterials[
+
+        Math.floor(
+
+            random() * hydrangeaMaterials.length
+
+        )
+
+    ];
+
+    for (let i = 0; i < 4; i++) {
+
+        const petal = new THREE.Mesh(
+
+            floretGeometry,
+
+            mat
+
+        );
+
+        petal.rotation.z =
+
+            i * PI / 2 + range(-0.07, 0.07);
+
+        petal.scale.setScalar(
+
+            range(0.92, 1.08)
+
+        );
+
+        group.add(petal);
+
+    }
+
+    const center = new THREE.Mesh(
+
+        floretCenterGeometry,
+
+        centerMaterial
+
+    );
+
+    center.position.z = 0.035;
+
+    group.add(center);
+
+    return group;
+
+}
+
+
+// =================================================
+// 17. FULL HYDRANGEA CLUSTERS
+// =================================================
+
+function hydrangea(position, size, direction) {
+
+    const group = new THREE.Group();
+
+    group.position.copy(position);
+
+    group.scale.setScalar(size);
+
+    group.quaternion.setFromUnitVectors(
+
+        V(0, 1, 0),
+
+        direction.clone().normalize()
+
+    );
+
+    const count = 65;
+
+    for (let i = 0; i < count; i++) {
+
+        const y =
+
+            1 - 1.85 * (i + 0.5) / count;
+
+        const angle = i * 2.399963;
+
+        const r = Math.sqrt(1 - y * y);
+
+        const normal = V(
+
+            r * Math.cos(angle),
+
+            y,
+
+            r * Math.sin(angle)
+
+        );
+
+        const radius = range(0.43, 0.49);
+
+        const flower = floret();
+
+        flower.position.copy(
+
+            normal.clone().multiplyScalar(radius)
+
+        );
+
+        flower.position.y += 0.22;
+
+        flower.quaternion.setFromUnitVectors(
+
+            V(0, 0, 1),
+
+            normal
+
+        );
+
+        flower.rotateZ(range(0, TAU));
+
+        flower.scale.setScalar(
+
+            range(0.87, 1.10)
+
+        );
+
+        group.add(flower);
+
+    }
+
+    bouquet.add(group);
+
+    stem(position, 0.043);
+
+    return group;
+
+}
+
+
+// =================================================
+// 18. ROUND 360-DEGREE BOUQUET
+// =================================================
+
+// Seven pastel blue hydrangeas
+
+for (let i = 0; i < 6; i++) {
+
+    const angle = i * TAU / 6;
+
+    const radius = 1.16;
+
+    hydrangea(
+
+        V(
+
+            radius * Math.cos(angle),
+
+            0.65,
+
+            radius * Math.sin(angle)
+
+        ),
+
+        1.20,
+
+        V(
+
+            Math.cos(angle) * 0.85,
+
+            0.75,
+
+            Math.sin(angle) * 0.85
+
+        )
+
+    );
+
+}
+
+hydrangea(
+
+    V(0, 1.78, 0),
+
+    1.15,
+
+    V(0, 1, 0)
+
+);
+
+
+// Eight ivory-white tulips
+
+for (let i = 0; i < 6; i++) {
+
+    const angle = i * TAU / 6 + PI / 6;
+
+    const radius = 1.40;
+
+    tulip(
+
+        V(
+
+            radius * Math.cos(angle),
+
+            0.28,
+
+            radius * Math.sin(angle)
+
+        ),
+
+        1.08,
+
+        V(
+
+            Math.cos(angle) * 0.85,
+
+            0.85,
+
+            Math.sin(angle) * 0.85
+
+        )
+
+    );
+
+}
+
+for (let i = 0; i < 2; i++) {
+
+    const angle = i * PI + PI / 6;
+
+    tulip(
+
+        V(
+
+            0.65 * Math.cos(angle),
+
+            1.65,
+
+            0.65 * Math.sin(angle)
+
+        ),
+
+        1.10,
+
+        V(
+
+            Math.cos(angle) * 0.35,
+
+            1,
+
+            Math.sin(angle) * 0.35
+
+        )
+
+    );
+
+}
+
+
+// =================================================
+// 19. GREEN FOLIAGE
+// =================================================
+
+for (let i = 0; i < 12; i++) {
+
+    const angle = i * TAU / 12;
+
+    leaf(
+
+        V(
+
+            0.62 * Math.cos(angle),
+
+            -0.55,
+
+            0.62 * Math.sin(angle)
+
+        ),
+
+        V(
+
+            Math.cos(angle),
+
+            0.40,
+
+            Math.sin(angle)
+
+        ),
+
+        range(0.95, 1.20),
+
+        range(0.19, 0.25)
+
+    );
+
+}
+
+for (let i = 0; i < 6; i++) {
+
+    const angle = i * TAU / 6 + PI / 12;
+
+    leaf(
+
+        V(
+
+            0.65 * Math.cos(angle),
+
+            0.65,
+
+            0.65 * Math.sin(angle)
+
+        ),
+
+        V(
+
+            Math.cos(angle) * 0.70,
+
+            1,
+
+            Math.sin(angle) * 0.70
+
+        ),
+
+        range(0.85, 1.10),
+
+        range(0.16, 0.21)
+
+    );
+
+}
+
+
+// =================================================
+// 20. PASTEL BLUE SATIN RIBBON
+// =================================================
+
+const ribbon = new THREE.Group();
+
+ribbon.position.set(0, -1.75, 0);
+
+bouquet.add(ribbon);
+
+const band = new THREE.Mesh(
+
+    new THREE.CylinderGeometry(
+
+        0.25,
+
+        0.23,
+
+        0.25,
+
+        48
+
+    ),
+
+    new THREE.MeshPhysicalMaterial({
+
+        color: "#91AFE9",
+
+        roughness: 0.30,
+
+        metalness: 0.08,
+
+        sheen: 1
+
+    })
+
+);
+
+ribbon.add(band);
+
+
+// Four-sided satin loops
+
+for (let i = 0; i < 4; i++) {
+
+    const angle = i * TAU / 4;
+
+    const loop = surface((u, v) => {
+
+        const t = TAU * u;
+
+        const width =
+
+            0.22 *
+
+            (0.55 + 0.45 * Math.sin(PI * u));
+
+        return V(
+
+            0.43 * (1 - Math.cos(t)),
+
+            0.16 * Math.sin(t) + v * width,
+
+            0.15 + 0.20 * Math.sin(t)
+
+            + 0.04 * v * v
+
+        );
+
+    }, ribbonMaterial, 48, 24);
+
+    loop.rotation.y = angle;
+
+    ribbon.add(loop);
+
+}
+
+const knot = new THREE.Mesh(
+
+    new THREE.SphereGeometry(
+        0.24, 32, 24
+    ),
+
+    new THREE.MeshPhysicalMaterial({
+
+        color: "#A7C0F2",
+
+        roughness: 0.30,
+
+        sheen: 1
+
+    })
+
+);
+
+knot.scale.set(1, 0.70, 1);
+
+ribbon.add(knot);
+
+
+// Flowing satin tails
+
+for (let i = 0; i < 4; i++) {
+
+    const angle = i * TAU / 4 + PI / 4;
+
+    const tail = surface((u, v) => {
+
+        const width = 0.17 + 0.035 * u;
+
+        const notch =
+
+            0.14 *
+
+            (1 - Math.abs(v)) *
+
+            Math.pow(u, 10);
+
+        return V(
+
+            v * width,
+
+            -1.15 * u + notch,
+
+            0.20 +
+
+            0.43 * u +
+
+            0.09 * Math.sin(PI * u)
+
+            + 0.04 * v * v
+
+        );
+
+    }, ribbonMaterial, 44, 24);
+
+    tail.rotation.y = angle;
+
+    ribbon.add(tail);
+
+}
+
+
+// =================================================
+// 21. OPTIMIZE 3D GEOMETRY
+// =================================================
+
+bouquet.updateMatrixWorld(true);
+
+const buckets = new Map();
+
+const originalGeometries = new Set();
+
+bouquet.traverse(object => {
+
+    if (!object.isMesh) return;
+
+    originalGeometries.add(object.geometry);
+
+    const geometry = object.geometry.index
+
+        ? object.geometry.toNonIndexed()
+
+        : object.geometry.clone();
+
+    geometry.applyMatrix4(object.matrixWorld);
+
+    for (const name of Object.keys(
+        geometry.attributes
+    )) {
+
+        if (
+
+            !["position", "normal", "color"]
+
+            .includes(name)
+
+        ) {
+
+            geometry.deleteAttribute(name);
+
+        }
+
+    }
+
+    if (!geometry.attributes.color) {
+
+        const colors = new Float32Array(
+
+            geometry.attributes.position.count * 3
+
+        ).fill(1);
+
+        geometry.setAttribute(
+
+            "color",
+
+            new THREE.BufferAttribute(colors, 3)
+
+        );
+
+    }
+
+    if (!buckets.has(object.material)) {
+
+        buckets.set(object.material, []);
+
+    }
+
+    buckets.get(object.material).push(geometry);
+
+});
+
+bouquet.clear();
+
+for (const [mat, geometries] of buckets) {
+
+    const merged = mergeGeometries(
+        geometries,
+        false
+    );
+
+    if (merged) {
+
+        bouquet.add(
+
+            new THREE.Mesh(merged, mat)
+
+        );
+
+    }
+
+    geometries.forEach(g => g.dispose());
+
+}
+
+originalGeometries.forEach(g => g.dispose());
+
+
+// =================================================
+// 22. CENTER THE BOUQUET
+// =================================================
+
+bouquet.updateMatrixWorld(true);
+
+const bounds = new THREE.Box3().setFromObject(
+    bouquet
+);
+
+const center = bounds.getCenter(V(0, 0, 0));
+
+const size = bounds.getSize(V(0, 0, 0));
+
+const pivot = new THREE.Group();
+
+scene.add(pivot);
+
+pivot.add(bouquet);
+
+bouquet.position.sub(center);
+
+pivot.scale.setScalar(CONFIG.bouquetScale);
+
+
+// =================================================
+// 23. GREETING CARD ATTACHMENT POINT
+// =================================================
+
+const giftCard = document.getElementById("giftCard");
+
+const cardAnchor = new THREE.Object3D();
+
+// Position near the ribbon
+
+cardAnchor.position.set(
+
+    0.52,
+
+    -1.48,
+
+    0.52
+
+);
+
+bouquet.add(cardAnchor);
+
+const cardWorldPosition = new THREE.Vector3();
+
+function updateCardPosition(t) {
+
+    pivot.updateMatrixWorld(true);
+
+    cardAnchor.getWorldPosition(cardWorldPosition);
+
+    cardWorldPosition.project(camera);
+
+    const rect = stage.getBoundingClientRect();
+
+    const x = rect.left +
+
+        (cardWorldPosition.x * 0.5 + 0.5)
+
+        * rect.width;
+
+    const y = rect.top +
+
+        (-cardWorldPosition.y * 0.5 + 0.5)
+
+        * rect.height;
+
+    const angle = pivot.rotation.y;
+
+    // Gentle perspective movement as it rotates
+
+    const perspective =
+
+        0.80 + 0.20 * Math.cos(angle);
+
+    const tilt =
+
+        10 + Math.sin(angle) * 8;
+
+    giftCard.style.left = `${x}px`;
+
+    giftCard.style.top = `${y}px`;
+
+    giftCard.style.transform =
+
+        `translate(-15%, -50%)
+         rotate(${tilt}deg)
+         scale(${perspective})`;
+
+    giftCard.style.visibility = "visible";
+
+}
+
+
+// =================================================
+// 24. ASCII CANVAS
+// =================================================
+
+const ascii = document.getElementById("ascii");
+
+const ctx = ascii.getContext("2d");
+
+const sample = document.createElement("canvas");
+
+const sampleCtx = sample.getContext("2d", {
+
+    willReadFrequently: true
+
+});
+
+let asciiMode = true;
+
+let W, H, columns, rows;
+
+let cell = CONFIG.asciiSize;
+
+let dpr = 1;
+
+
+// =================================================
+// 25. STARRY BACKGROUND
+// =================================================
+
+const starsCanvas =
+    document.getElementById("stars");
+
+const starsCtx =
+    starsCanvas.getContext("2d");
+
+const stars = [];
+
+for (let i = 0; i < CONFIG.starCount; i++) {
+
+    stars.push({
+
+        x: random(),
+
+        y: random(),
+
+        radius: range(0.3, 1.25),
+
+        speed: range(0.001, 0.004),
+
+        phase: range(0, TAU),
+
+        twinkleSpeed: range(0.5, 1.8),
+
+        sparkle: random() > 0.90
+
+    });
+
+}
+
+function resizeStars() {
+
+    const ratio = Math.min(
+        window.devicePixelRatio, 2
+    );
+
+    starsCanvas.width =
+        Math.round(innerWidth * ratio);
+
+    starsCanvas.height =
+        Math.round(innerHeight * ratio);
+
+    starsCtx.setTransform(
+
+        ratio, 0,
+
+        0, ratio,
+
+        0, 0
+
+    );
+
+}
+
+function drawStars(t) {
+
+    starsCtx.clearRect(
+
+        0, 0,
+
+        innerWidth,
+
+        innerHeight
+
+    );
+
+    for (const star of stars) {
+
+        const x =
+
+            star.x * innerWidth +
+
+            Math.sin(t * 0.25 + star.phase) * 8;
+
+        const y =
+
+            ((star.y - t * star.speed) % 1 + 1)
+
+            % 1 * innerHeight;
+
+        const twinkle =
+
+            0.5 + 0.5 *
+
+            Math.sin(
+
+                t * star.twinkleSpeed +
+
+                star.phase
+
+            );
+
+        const opacity =
+
+            (0.15 + twinkle * 0.70)
+
+            * CONFIG.starBrightness;
+
+        starsCtx.fillStyle =
+
+            `rgba(190,215,255,${opacity})`;
+
+        starsCtx.shadowBlur =
+
+            star.sparkle ? 8 : 3;
+
+        starsCtx.shadowColor = "#b3ccff";
+
+        starsCtx.beginPath();
+
+        starsCtx.arc(
+
+            x, y,
+
+            star.radius,
+
+            0, TAU
+
+        );
+
+        starsCtx.fill();
+
+        // Occasional four-point sparkles
+
+        if (star.sparkle && twinkle > 0.70) {
+
+            const length =
+
+                star.radius * 3.5 * twinkle;
+
+            starsCtx.strokeStyle =
+
+                `rgba(215,230,255,${opacity * 0.7})`;
+
+            starsCtx.lineWidth = 0.5;
+
+            starsCtx.beginPath();
+
+            starsCtx.moveTo(x - length, y);
+
+            starsCtx.lineTo(x + length, y);
+
+            starsCtx.moveTo(x, y - length);
+
+            starsCtx.lineTo(x, y + length);
+
+            starsCtx.stroke();
+
+        }
+
+    }
+
+    starsCtx.shadowBlur = 0;
+
+}
+
+
+// =================================================
+// 26. RESPONSIVE CAMERA
+// =================================================
+
+function resize() {
+
+    W = stage.clientWidth;
+
+    H = stage.clientHeight;
+
+    dpr = Math.min(window.devicePixelRatio, 2);
+
+    renderer.setSize(W, H);
+
+    ascii.width = Math.round(W * dpr);
+
+    ascii.height = Math.round(H * dpr);
+
+    ctx.setTransform(
+
+        dpr, 0,
+
+        0, dpr,
+
+        0, 0
+
+    );
+
+    columns = Math.ceil(W / cell);
+
+    rows = Math.ceil(H / cell);
+
+    sample.width = columns;
+
+    sample.height = rows;
+
+    camera.aspect = W / H;
+
+    camera.updateProjectionMatrix();
+
+    const fov = THREE.MathUtils.degToRad(
+        camera.fov
+    );
+
+    const verticalDistance =
+
+        size.y /
+
+        (2 * Math.tan(fov / 2));
+
+    const horizontalDistance =
+
+        Math.hypot(size.x, size.z) /
+
+        (2 * Math.tan(fov / 2) * camera.aspect);
+
+    const distance =
+
+        Math.max(
+
+            verticalDistance,
+
+            horizontalDistance
+
+        ) * 1.18;
+
+    camera.position.set(
+
+        0,
+
+        distance * 0.13,
+
+        distance
+
+    );
+
+    camera.lookAt(0, 0, 0);
+
+    camera.updateMatrixWorld(true);
+
+    resizeStars();
+
+}
+
+
+// =================================================
+// 27. ENHANCED ASCII RENDERING
+// =================================================
+
+function drawASCII() {
+
+    sampleCtx.drawImage(
+
+        renderer.domElement,
+
+        0, 0,
+
+        columns, rows
+
+    );
+
+    const pixels = sampleCtx.getImageData(
+
+        0, 0,
+
+        columns, rows
+
+    ).data;
+
+    ctx.globalAlpha = 1;
+
+    ctx.fillStyle = "#000000";
+
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.font =
+
+        `${cell * CONFIG.asciiFontScale}px "Courier New", monospace`;
+
+    ctx.textAlign = "center";
+
+    ctx.textBaseline = "middle";
+
+    ctx.shadowBlur = 0;
+
+    ctx.globalAlpha = CONFIG.asciiOpacity;
+
+    for (let y = 0; y < rows; y++) {
+
+        for (let x = 0; x < columns; x++) {
+
+            const i = (y * columns + x) * 4;
+
+            let r = pixels[i];
+
+            let g = pixels[i + 1];
+
+            let b = pixels[i + 2];
+
+            const brightness =
+
+                0.299 * r +
+
+                0.587 * g +
+
+                0.114 * b;
+
+            if (
+
+                brightness < CONFIG.asciiThreshold
+
+            ) continue;
+
+            const index = Math.min(
+
+                characters.length - 1,
+
+                Math.floor(
+
+                    Math.pow(
+
+                        brightness / 255,
+
+                        1.1
+
+                    ) * (characters.length - 1)
+
+                )
+
+            );
+
+            const saturation =
+                CONFIG.asciiSaturation;
+
+            const exposure =
+                CONFIG.asciiExposure;
+
+            r = (
+
+                brightness +
+
+                (r - brightness) * saturation
+
+            ) * exposure;
+
+            g = (
+
+                brightness +
+
+                (g - brightness) * saturation
+
+            ) * exposure;
+
+            b = (
+
+                brightness +
+
+                (b - brightness) * saturation
+
+            ) * exposure;
+
+            r = Math.max(0, Math.min(255, r));
+
+            g = Math.max(0, Math.min(255, g));
+
+            b = Math.max(0, Math.min(255, b));
+
+            ctx.fillStyle =
+
+                `rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})`;
+
+            ctx.fillText(
+
+                characters[index],
+
+                x * cell + cell / 2,
+
+                y * cell + cell / 2
+
+            );
+
+        }
+
+    }
+
+    ctx.globalAlpha = 1;
+
+}
+
+
+// =================================================
+// 28. BACKGROUND MUSIC — PARALUMAN.MP3
+// =================================================
+
+const music =
+    document.getElementById("backgroundMusic");
+
+const musicToggle =
+    document.getElementById("musicToggle");
+
+music.volume = CONFIG.musicVolume;
+
+let musicStarted = false;
+
+async function playMusic() {
+
+    try {
+
+        await music.play();
+
+        musicStarted = true;
+
+        musicToggle.textContent =
+            "♫ Pause music";
+
+    } catch (error) {
+
+        musicToggle.textContent =
+            "♫ Play music";
+
+    }
+
+}
+
+// Start music after the first interaction
+
+function firstInteraction(event) {
+
+    if (event.target.closest("#musicToggle")) {
+
+        return;
+
+    }
+
+    if (!musicStarted) {
+
+        playMusic();
+
+    }
+
+}
+
+document.addEventListener(
+    "pointerdown",
+    firstInteraction
+);
+
+music.addEventListener("play", () => {
+
+    musicStarted = true;
+
+    musicToggle.textContent =
+        "♫ Pause music";
+
+});
+
+music.addEventListener("pause", () => {
+
+    musicToggle.textContent =
+        "♫ Play music";
+
+});
+
+musicToggle.addEventListener("click", () => {
+
+    if (music.paused) {
+
+        playMusic();
+
+    } else {
+
+        musicStarted = true;
+
+        music.pause();
+
+    }
+
+});
+
+music.addEventListener("error", () => {
+
+    musicToggle.textContent =
+        "Music unavailable";
+
+});
+
+
+// =================================================
+// 29. INTERACTIVE LETTER
+// =================================================
+
+const letterOverlay =
+    document.getElementById("letterOverlay");
+
+const letterPaper =
+    document.getElementById("letterPaper");
+
+const closeLetter =
+    document.getElementById("closeLetter");
+
+let letterIsOpen = false;
+
+function openLetter() {
+
+    letterIsOpen = true;
+
+    letterOverlay.classList.add("open");
+
+    letterOverlay.setAttribute(
+        "aria-hidden", "false"
+    );
+
+    letterPaper.scrollTop = 0;
+
+    closeLetter.focus({
+        preventScroll: true
+    });
+
+    if (!musicStarted) {
+
+        playMusic();
+
+    }
+
+}
+
+function hideLetter() {
+
+    letterIsOpen = false;
+
+    letterOverlay.classList.remove("open");
+
+    letterOverlay.setAttribute(
+        "aria-hidden", "true"
+    );
+
+    giftCard.focus();
+
+}
+
+giftCard.addEventListener(
+    "click",
+    openLetter
+);
+
+closeLetter.addEventListener(
+    "click",
+    hideLetter
+);
+
+letterOverlay.addEventListener("click", event => {
+
+    if (event.target === letterOverlay) {
+
+        hideLetter();
+
+    }
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (
+
+        event.key === "Escape" &&
+
+        letterIsOpen
+
+    ) {
+
+        hideLetter();
+
+    }
+
+});
+
+
+// =================================================
+// 30. CONTINUOUS 360-DEGREE ROTATION
+// =================================================
+
+let lastFrame = 0;
+
+let startTime = null;
+
+let rotationTime = 0;
+
+let previousTime = null;
+
+function animate(ms) {
+
+    requestAnimationFrame(animate);
+
+    if (startTime === null) {
+
+        startTime = ms;
+
+    }
+
+    if (previousTime === null) {
+
+        previousTime = ms;
+
+    }
+
+    const delta = Math.min(
+
+        (ms - previousTime) / 1000,
+
+        0.1
+
+    );
+
+    previousTime = ms;
+
+    if (!letterIsOpen && !reducedMotion) {
+
+        rotationTime += delta;
+
+    }
+
+    if (
+
+        asciiMode &&
+
+        ms - lastFrame < 1000 / CONFIG.asciiFPS
+
+    ) return;
+
+    lastFrame = ms;
+
+    const t = reducedMotion
+
+        ? 0
+
+        : (ms - startTime) / 1000;
+
+    // Rotate the bouquet
+
+    pivot.rotation.y =
+
+        rotationTime * CONFIG.rotationSpeed;
+
+    // Subtle swaying
+
+    pivot.rotation.z =
+
+        Math.sin(rotationTime * 0.55) * 0.018;
+
+    // Floating movement
+
+    pivot.position.y =
+
+        Math.sin(
+
+            rotationTime * CONFIG.floatingSpeed
+
+        ) * CONFIG.floatingAmount;
+
+    renderer.render(scene, camera);
+
+    if (asciiMode) {
+
+        drawASCII();
+
+    }
+
+    // Move the card with the bouquet
+
+    updateCardPosition(t);
+
+    // Keep stars twinkling
+
+    drawStars(t);
+
+}
+
+
+// =================================================
+// 31. ASCII / SMOOTH 3D TOGGLE
+// =================================================
+
+document.getElementById("mode").onclick = event => {
+
+    asciiMode = !asciiMode;
+
+    ascii.style.display =
+
+        asciiMode ? "block" : "none";
+
+    event.target.textContent =
+
+        asciiMode ? "Smooth 3D" : "ASCII View";
+
+};
+
+
+// =================================================
+// 32. AUTOMATIC FLOATING MESSAGES
+// =================================================
+
+const messageElement =
+    document.getElementById("message");
+
+let messageIndex = 0;
+
+let messageTimer;
+
+function showMessage() {
+
+    if (!messages.length) return;
+
+    const text = messages[
+
+        messageIndex++ % messages.length
+
+    ];
+
+    const duration = Math.max(
+
+        CONFIG.minimumMessageTime,
+
+        text.split(/\s+/).length * 450 + 2200
+
+    );
+
+    messageElement.classList.remove("active");
+
+    messageElement.textContent = text;
+
+    messageElement.style.setProperty(
+
+        "--duration",
+
+        duration + "ms"
+
+    );
+
+    void messageElement.offsetWidth;
+
+    messageElement.classList.add("active");
+
+    messageTimer = setTimeout(
+
+        showMessage,
+
+        duration + 350
+
+    );
+
+}
+
+
+// =================================================
+// 33. START THE EXPERIENCE
+// =================================================
+
+window.addEventListener("resize", resize);
+
+resize();
+
+requestAnimationFrame(animate);
+
+document.getElementById("loading").remove();
+
+showMessage();
+
+</script>
+
+</body>
+</html>
